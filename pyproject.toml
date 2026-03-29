@@ -1,0 +1,27 @@
+[project]
+name = "tts-metrics-pipeline"
+version = "0.1.0"
+description = "Portable TTS evaluation pipeline using NeMo and uv"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "datasets>=4.8.4",
+  "huggingface-hub>=0.36.2",
+  "jiwer>=3.1.0,<4.0.0",
+  "nemo-toolkit[asr]>=2.7.2",
+  "soundfile>=0.13.1",
+  "torch==2.11.0+cpu",
+  "torchaudio==2.11.0+cpu",
+]
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
